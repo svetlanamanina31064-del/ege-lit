@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="parchment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕГЭ по литературе · Вариант 1 · интерактивный рабочий лист</title>
+<style>
+:root{
+  --bg:#EFE8D8; --card:#E2D7C1; --field:#EAE0CC; --ink:#1E293B; --accent:#B87324;
+  --good:#15803D; --bad:#B91C1C; --muted:#6B6355;
+  --line:rgba(30,41,59,.18); --soft:rgba(30,41,59,.08);
+  --bar:rgba(239,232,216,.94); --shadow:0 6px 18px rgba(30,41,59,.08);
+  --okbg:rgba(21,128,61,.08); --badbg:rgba(185,28,28,.08);
+}
+html[data-theme="ishtar"]{
+  --bg:#0F172A; --card:#182338; --field:#0F172A; --ink:#EFECE6; --accent:#DDA036;
+  --good:#4ADE80; --bad:#F87171; --muted:#A9B4C6;
+  --line:rgba(239,236,230,.18); --soft:rgba(239,236,230,.08);
+  --bar:rgba(15,23,42,.94); --shadow:0 10px 24px rgba(0,0,0,.35);
+  --okbg:rgba(74,222,128,.10); --badbg:rgba(248,113,113,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; padding:0 0 70px 0; background:var(--bg); color:var(--ink);
+  font-family:Georgia,'PT Serif','Times New Roman',serif; font-size:19px; line-height:1.55;}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 34px 8px; flex-wrap:wrap;}
+.brand{font-size:12px; letter-spacing:.2em; font-family:'Helvetica Neue',Arial,sans-serif; font-weight:600; color:var(--ink);}
+.brand span{color:var(--accent);}
+.topright{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.score{font-size:13px; letter-spacing:.12em; font-family:'Helvetica Neue',Arial,sans-serif; border:1px solid var(--accent); padding:6px 12px; color:var(--accent); background:var(--soft);}
+.themes{display:flex; gap:4px; background:var(--soft); padding:3px; border-radius:3px;}
+.theme-btn{font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid transparent; background:transparent; color:var(--muted); padding:6px 10px; cursor:pointer; border-radius:2px;}
+.theme-btn:hover{color:var(--ink);}
+.theme-btn.active{background:var(--card); color:var(--ink); border-color:var(--line);}
+.tabs{display:flex; gap:4px; flex-wrap:wrap; padding:10px 34px; position:sticky; top:0; z-index:50;
+  background:var(--bar); border-bottom:1px solid var(--line); backdrop-filter:blur(6px);}
+.tab{border:none; background:transparent; font:inherit; font-size:15px; padding:9px 14px; color:var(--muted);
+  cursor:pointer; border-radius:2px; text-decoration:none;}
+.tab:hover{color:var(--ink);}
+.tab.active{background:var(--ink); color:var(--bg);}
+main{max-width:1320px; margin:0 auto; padding:26px 34px 60px;}
+.part{scroll-margin-top:74px;}
+.part + .part{margin-top:46px; padding-top:36px; border-top:1px dashed var(--line);}
+.part-head{margin-bottom:18px;}
+.kicker{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-family:'Helvetica Neue',Arial,sans-serif; margin:0 0 6px;}
+h2{font-size:clamp(30px,3.6vw,50px); line-height:1.08; margin:0; color:var(--ink);}
+.lead{color:var(--muted); font-size:18px; margin:8px 0 0;}
+.card{background:var(--card); border:1px solid var(--line); padding:20px 24px; border-radius:4px; box-shadow:var(--shadow);}
+.scroll-card{padding:0; overflow:hidden;}
+.scroll-head{display:flex; justify-content:space-between; gap:16px; align-items:baseline; padding:12px 18px; border-bottom:1px solid var(--line); background:var(--soft); flex-wrap:wrap;}
+.scroll-label{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-family:Arial,sans-serif;}
+.scroll-note{font-size:14px; color:var(--muted); font-style:italic;}
+.scroll-text{margin:0; padding:20px 24px; max-height:560px; overflow:auto; background:var(--field); color:var(--ink);
+  font-family:Georgia,'PT Serif','Times New Roman',serif; font-size:18px; line-height:1.65; white-space:pre-wrap;}
+.poem-card{padding:24px 28px;}
+.poem{margin:0; padding:0; background:transparent; color:var(--ink); font-family:Georgia,'PT Serif','Times New Roman',serif;
+  font-size:20px; line-height:1.7; white-space:pre-wrap;}
+.task{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); padding:18px 22px; margin:18px 0; border-radius:4px; box-shadow:var(--shadow);}
+.task-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.task-label{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-family:Arial,sans-serif;}
+.task-type{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-family:Arial,sans-serif;}
+.q{margin:8px 0 12px; font-size:20px;}
+.answer-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.anslabel{font-size:16px; color:var(--ink);}
+.ans{font:inherit; font-size:20px; width:240px; padding:7px 10px; border:1px solid var(--line); background:var(--field); color:var(--ink);
+  letter-spacing:.03em; border-radius:2px;}
+.ans::placeholder{color:var(--muted);}
+.ans:focus{outline:2px solid var(--accent); outline-offset:2px;}
+.btn{font:inherit; cursor:pointer; border:1px solid var(--ink); background:var(--ink); color:var(--bg); padding:9px 20px; border-radius:2px;}
+.btn.ghost{background:transparent; color:var(--ink);}
+.btn.small{padding:7px 13px; font-size:15px;}
+.btn:hover{opacity:.88;}
+.msg{font-size:16px; color:var(--muted);}
+.msg.ok{color:var(--good);}
+.msg.bad{color:var(--bad);}
+.feedback{display:none; margin-top:14px; padding:12px 14px; border-left:3px solid var(--accent); background:var(--field); border-radius:2px; font-size:17px; line-height:1.5;}
+.task.ok .feedback, .task.bad .feedback{display:block;}
+.task.ok .feedback{border-left-color:var(--good);}
+.task.bad .feedback{border-left-color:var(--bad);}
+.task.ok .feedback b{color:var(--good);}
+.task.bad .feedback b{color:var(--bad);}
+.task.ok .ans{border-color:var(--good); background:var(--okbg);}
+.task.bad .ans{border-color:var(--bad); background:var(--badbg);}
+.feedback-explain{margin-top:6px; color:var(--muted);}
+.written{background:var(--field); border:1px solid var(--line); border-left:4px solid var(--accent); padding:20px 24px; margin:18px 0; border-radius:4px; box-shadow:var(--shadow);}
+.stamp{display:inline-block; border:1px solid var(--accent); padding:4px 10px; margin-bottom:10px; background:var(--soft);
+  font-family:Arial,sans-serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border-radius:2px;}
+.options{margin:10px 0 0; padding:0; list-style:none;}
+.option{padding:9px 0; border-top:1px dashed var(--line);}
+.option:first-child{border-top:none;}
+.match{margin:12px 0 8px; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--field);}
+.match-row{display:grid; grid-template-columns:2.2em 1fr auto 2.2em; gap:10px; align-items:baseline; padding:8px 12px; border-top:1px solid var(--line);}
+.match-row:first-child{border-top:none;}
+.match-key{font-weight:700; color:var(--accent);}
+.match-name{font-size:18px;}
+.match-arrow{color:var(--muted);}
+.match-value{font-weight:700; color:var(--accent); text-align:right;}
+.quote-list{margin:8px 0 0; padding-left:1.4em;}
+.quote-list li{margin:6px 0;}
+.hint{margin-top:14px; padding:14px 16px; border:1px dashed var(--accent); background:var(--field); border-radius:3px;}
+.hint h4{margin:0 0 8px; font-size:18px; color:var(--accent);}
+.hint ol{margin:0; padding-left:1.3em;}
+.hint li{margin:8px 0;}
+.totop{position:fixed; right:22px; bottom:22px; width:46px; height:46px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  background:var(--accent); color:#fff; font-size:22px; line-height:1; box-shadow:var(--shadow); z-index:60;}
+html[data-theme="ishtar"] .totop{color:#0F172A;}
+@media (max-width:700px){
+  .topbar, .tabs, main{padding-left:18px; padding-right:18px;}
+  .ans{width:100%;}
+  .match-row{grid-template-columns:2em 1fr 1em 2em;}
+}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="brand">ЕГЭ <span>·</span> ЛИТЕРАТУРА <span>·</span> ВАРИАНТ 1 <span>·</span> 2026</div>
+  <div class="topright">
+    <div class="score" id="score">Боевой КИМ: 0 / 6</div>
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button class="theme-btn active" type="button" data-theme="parchment">Пергамент</button>
+      <button class="theme-btn" type="button" data-theme="ishtar">Ворота Иштар</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Содержание">
+  <a class="tab active" href="#part1" data-target="part1">Часть 1 · Эпос / драма</a>
+  <a class="tab" href="#part2" data-target="part2">Часть 2 · Лирика</a>
+  <a class="tab" href="#part3" data-target="part3">Часть 3 · Сочинение</a>
+</nav>
+<main>
+
+<section class="part" id="part1">
+  <div class="part-head">
+    <p class="kicker">Часть 1</p>
+    <h2>Эпос / Драма</h2>
+    <p class="lead">Источник: А.Н. Островский, драма «Гроза», действие IV, явления 4–6 (фрагмент).</p>
+  </div>
+
+  <!-- [Вставьте сюда текст явления 6 в AkelPad] -->
+  <div class="card scroll-card">
+    <div class="scroll-head">
+      <span class="scroll-label">Текст для работы</span>
+      <span class="scroll-note">читайте не торопясь</span>
+    </div>
+<pre class="scroll-text">Катерина (вбегая). Ах! Варвара! (Хватает ее за руку и держит крепко.)
+Варвара. Полно, что ты!
+Катерина. Смерть моя!
+Варвара. Да ты одумайся! Соберись с мыслями!
+Катерина. Нет! Не могу. Ничего не могу. У меня уж очень сердце болит.
+Кабанова (входя). То-то вот, надо жить-то так, чтобы всегда быть готовой ко всему; страху-то бы такого не было.
+Кабанов. Да какие ж, маменька, у нее грехи такие могут быть особенные? Все такие же, как и у всех у нас, а это так уж она от природы боится.
+Кабанова. А ты почем знаешь? Чужая душа потемки.
+Кабанов (шутя). Уж разве без меня что-нибудь, а при мне, кажись, ничего не было.
+Кабанова. Может быть, и без тебя.
+Кабанов (шутя). Катя, кайся, брат, лучше, коли в чем грешна. Ведь от меня не скроешься: нет, шалишь! Все знаю!
+Катерина (смотрит в глаза Кабанову). Голубчик мой!
+Варвара. Ну что ты пристаешь! Разве не видишь, что ей без тебя тяжело.
+Борис выходит из толпы и раскланивается с Кабановым.
+Катерина (вскрикивает). Ах!
+Кабанов. Что ты испугалась! Ты думала, чужой? Это знакомый! Дядюшка здоров ли?
+Борис. Слава богу!
+Катерина (Варваре). Чего ему еще надо от меня?.. Иль ему мало этого, что я так мучаюсь. (Приклоняясь к Варваре, рыдает.)
+Варвара (громко, чтобы мать слышала). Мы с ног сбились, не знаем, что делать с ней; а тут еще посторонние лезут! (Делает Борису знак, тот отходит к самому выходу.)
+Кулигин (выходит на середину, обращаясь к толпе). Ну чего вы боитесь, скажите на милость! Каждая теперь травка, каждый цветок радуется, а мы прячемся, боимся, точно напасти какой! Гроза убьет! Не гроза это, а благодать! Да, благодать! У вас все гроза! Северное сияние загорится — любоваться бы надобно да дивиться премудрости: «С полночных стран встает заря»! А вы ужасаетесь да придумываете, к войне это или к мору. Комета ли идет — не отвел бы глаз! красота! звезды-то уж пригляделись, всё одни и те же, а это обновка; ну смотрел бы да любовался! А вы боитесь и взглянуть-то на небо, дрожь вас берет! Изо всего-то вы себе пугал наделали. Эх, народ! Я вот не боюсь. Пойдемте, сударь!
+Борис. Пойдемте! Здесь страшнее!
+Уходят.
+Явление пятое
+Те же без Бориса и Кулигина.
+Кабанова. Ишь какие рацеи развел! Есть что послушать, уж нечего сказать! Вот времена-то пришли, какие-то учители появились. Коли старик так рассуждает, чего уж от молодых-то требовать!
+Женщина. Ну, все небо обложило. Ровно шапкой, так и накрыло.
+1-й. Эко, братец ты мой, точно клубком туча-то вьется, ровно что в ней там живое ворочается. А так на нас и ползет, так и ползет, как живая!
+2-й. Уж ты помяни мое слово, что эта гроза даром не пройдет. Верно тебе говорю: потому знаю. Либо уж убьет кого-нибудь, либо дом сгорит; вот увидишь: потому, смотри! какой цвет необнакновенный!
+Катерина (прислушиваясь). Что они говорят? Они говорят, что убьет кого-нибудь.
+Кабанов. Известно: так городят зря, что в голову придет.
+Кабанова. Ты не осуждай постарше себя! Они больше твоего знают. У старых людей на все приметы есть. Старый человек на ветер слова не скажет.
+Катерина (мужу). Тиша, я знаю, кого убьет.
+Варвара (Катерине тихо). Ты уж хоть молчи-то!
+Кабанов. Ты почем знаешь?
+Катерина. Меня убьет. Молитесь тогда за меня.
+Входит барыня с лакеями. Катерина с криком прячется.
+Явление шестое
+Те же и барыня.
+Барыня. Что прячешься! Нечего прятаться! Видно, боишься: умирать-то не хочется! Пожить хочется! Как не хотеться! видишь, какая красавица! Ха, ха, ха! Красота! А ты молись богу, чтоб отнял красоту-то! Красота-то ведь погибель наша! Себя погубишь, людей соблазнишь, вот тогда и радуйся красоте-то своей. Много, много народу в грех введешь! Вертопрахи на поединки выходят, шпагами колют друг друга. Весело! Старики старые, благочестивые, об смерти забывают, соблазняются на красоту-то! А кто отвечать будет? За все тебе отвечать придется. В омут лучше с красотой-то! Да скорей, скорей!
+Катерина прячется.
+Куда прячешься, глупая! От бога-то не уйдешь!
+Удар грома.
+Все в огне гореть будете в неугасимом! (Уходит.)
+Катерина. Ах! Умираю!
+Варвара. Что ты мучаешься-то, в самом деле! Стань к сторонке да помолись: легче будет.
+Катерина (подходит к стене и опускается на колени, потом быстро вскакивает). Ах! Ад! Ад! Геенна огненная!</pre>
+  </div>
+
+  <div class="task" data-task="1" data-answer="драма" data-display="драма"
+       data-accept="драма|драматическое произведение|драматический род"
+       data-explain="«Гроза» — драма: конфликт раскрывается через поступки и речь героев, автор не даёт прямой авторской оценки.">
+    <div class="task-head"><span class="task-label">Задание 1</span><span class="task-type">краткий ответ</span></div>
+    <p class="q">Укажите род литературы, к которому относится произведение А.Н. Островского «Гроза».</p>
+    <div class="answer-row">
+      <label class="anslabel">Ответ: <input class="ans" type="text" autocomplete="off" placeholder="например драма" maxlength="60"></label>
+      <button type="button" class="btn check">Проверить</button>
+      <button type="button" class="btn ghost reset">Сброс</button>
+      <span class="msg"></span>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="task" data-task="2" data-answer="монолог" data-display="монолог"
+       data-accept="монолог|монолог героя|внутренний монолог"
+       data-explain="Монолог — развёрнутая речь персонажа, обращённая к себе, зрителю или другому лицу; здесь — покаянная речь Катерины.">
+    <div class="task-head"><span class="task-label">Задание 2</span><span class="task-type">краткий ответ</span></div>
+    <p class="q">Как называется речь действующего лица в драматическом произведении, обращённая к самому себе или к зрителям и не рассчитанная на ответ собеседника (например, покаяние Катерины в финале сцены)?</p>
+    <div class="answer-row">
+      <label class="anslabel">Ответ: <input class="ans" type="text" autocomplete="off" placeholder="например монолог" maxlength="60"></label>
+      <button type="button" class="btn check">Проверить</button>
+      <button type="button" class="btn ghost reset">Сброс</button>
+      <span class="msg"></span>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="task" data-task="3" data-mode="digits-order" data-answer="213" data-display="213 (А — 2, Б — 1, В — 3)"
+       data-explain="Кабаниха — 2, Дикой — 1, Борис — 3. Проверьте по репликам: А — 2, Б — 1, В — 3.">
+    <div class="task-head"><span class="task-label">Задание 3</span><span class="task-type">соответствие</span></div>
+    <p class="q">Установите соответствие между персонажами пьесы, присутствующими в данном явлении, и их репликами / действиями:</p>
+    <div class="match">
+      <div class="match-row"><span class="match-key">А</span><span class="match-name">Кабаниха</span><span class="match-arrow">→</span><span class="match-value">?</span></div>
+      <div class="match-row"><span class="match-key">Б</span><span class="match-name">Дикой</span><span class="match-arrow">→</span><span class="match-value">?</span></div>
+      <div class="match-row"><span class="match-key">В</span><span class="match-name">Борис</span><span class="match-arrow">→</span><span class="match-value">?</span></div>
+    </div>
+    <ol class="quote-list">
+      <li>«Полно, нечего делать, надо терпеть! Не я один, все терпят».</li>
+      <li>«Что ж, сударь, на что нам чужой грех на душу брать! Поди-ка ты, сударь, своей дорогой!»</li>
+      <li>«Взгляни на меня хоть раз! Не бойся, я ничего тебе не сделаю...»</li>
+    </ol>
+    <div class="answer-row" style="margin-top:12px">
+      <label class="anslabel">Ответ: <input class="ans" type="text" autocomplete="off" placeholder="например 213" maxlength="30"></label>
+      <button type="button" class="btn check">Проверить</button>
+      <button type="button" class="btn ghost reset">Сброс</button>
+      <span class="msg"></span>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="written" data-task="4">
+    <div class="stamp">Выполните задание письменно в тетради</div>
+    <div class="task-head"><span class="task-label">Задание 4</span><span class="task-type">развёрнутый ответ</span></div>
+    <p class="q">Выберите ОДНО из заданий: 4.1 или 4.2.</p>
+    <div class="options">
+      <div class="option"><b>4.1.</b> Как в приведённой сцене раскрывается душевный надлом Катерины и почему она решается на всенародное покаяние?</div>
+      <div class="option"><b>4.2.</b> Какую роль в изображении конфликта играет реакция окружающих (Кабанихи, Дикого, толпы) на признание героини?</div>
+    </div>
+  </div>
+
+  <div class="written" data-task="5">
+    <div class="stamp">Выполните задание письменно в тетради</div>
+    <div class="task-head"><span class="task-label">Задание 5</span><span class="task-type">сопоставление</span></div>
+    <p class="q">Назовите произведение отечественной или зарубежной литературы (с указанием автора), в котором важную роль играет явление природы (гроза, буря, метель), созвучное душевному состоянию героя. В чём сходство или различие роли пейзажа в выбранном произведении и в пьесе А.Н. Островского «Гроза»?</p>
+    <button type="button" class="btn ghost small toggle-hint" data-target="hint-5" aria-expanded="false">Показать подсказку: что и как сопоставить</button>
+    <div class="hint" id="hint-5" hidden>
+      <h4>Что и как сопоставить</h4>
+      <ol>
+        <li><b>А.С. Пушкин «Капитанская дочка»</b> (глава 2 «Вожатый» — буран в степи как предзнаменование исторической бури и судьбоносной встречи Гринёва с Пугачёвым; у Островского гроза — символ Божьего суда и внутренней бури героини).</li>
+        <li><b>Н.М. Карамзин «Бедная Лиза»</b> (гроза в момент падения Лизы как знак утраты чистоты и надвигающейся трагедии).</li>
+        <li><b>Л.Н. Толстой «Война и мир»</b> (гроза в Отрадном, т. 2, ч. 3, гл. 3 — контраст: у Толстого гроза очищает и обновляет мир Наташи, у Островского становится роковым рубежом гибели).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="part2">
+  <div class="part-head">
+    <p class="kicker">Часть 2</p>
+    <h2>Лирика</h2>
+    <p class="lead">Поэзия второй половины XX века. Ю.Д. Левитанский, «Каждый выбирает для себя» (1983).</p>
+  </div>
+
+  <div class="card poem-card">
+<pre class="poem">Ю.Д. Левитанский
+
+Каждый выбирает для себя
+женщину, религию, дорогу.
+Дьяволу служить или пророку —
+каждый выбирает для себя.
+
+Каждый выбирает по себе
+слово для любви и для молитвы.
+Шпагу для дуэли, меч для битвы
+каждый выбирает по себе.
+
+Каждый выбирает по себе.
+Щит и латы. Посох и заплаты.
+Меру окончательной расплаты.
+Каждый выбирает по себе.
+
+Каждый выбирает для себя.
+Выбираю тоже — как умею.
+Ни к кому претензий не имею.
+Каждый выбирает для себя.
+
+(1983)</pre>
+  </div>
+
+  <div class="task" data-task="6" data-answer="анафора" data-display="анафора (эпифора, кольцо)"
+       data-accept="анафора|эпифора|кольцо|кольцевая|анафора эпифора|эпифора анафора|анафора и эпифора|кольцевая композиция"
+       data-any="анафора|эпифора|кольц"
+       data-explain="Повтор «Каждый выбирает...» в начале строф и возвращение в конце — анафора/эпифора, кольцевая композиция.">
+    <div class="task-head"><span class="task-label">Задание 6</span><span class="task-type">краткий ответ</span></div>
+    <p class="q">Назовите художественный приём, основанный на повторении одинаковых слов или строк в начале и в конце каждой строфы («Каждый выбирает для себя / по себе»), который создаёт кольцевую композицию стихотворения.</p>
+    <div class="answer-row">
+      <label class="anslabel">Ответ: <input class="ans" type="text" autocomplete="off" placeholder="например анафора" maxlength="60"></label>
+      <button type="button" class="btn check">Проверить</button>
+      <button type="button" class="btn ghost reset">Сброс</button>
+      <span class="msg"></span>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="task" data-task="7" data-mode="digits" data-answer="124" data-display="124"
+       data-explain="Антитеза (дьявол — пророк, щит и латы — посох и заплаты), парцелляция («Щит и латы. Посох и заплаты.»), лексический повтор («Каждый выбирает...»).">
+    <div class="task-head"><span class="task-label">Задание 7</span><span class="task-type">множественный выбор</span></div>
+    <p class="q">Из приведённого ниже перечня выберите три названия художественных средств и приёмов, использованных поэтом в данном стихотворении:</p>
+    <ol class="quote-list">
+      <li>антитеза</li>
+      <li>парцелляция</li>
+      <li>гипербола</li>
+      <li>лексический повтор</li>
+      <li>оксюморон</li>
+    </ol>
+    <div class="answer-row" style="margin-top:12px">
+      <label class="anslabel">Ответ: <input class="ans" type="text" autocomplete="off" placeholder="например 124" maxlength="20"></label>
+      <button type="button" class="btn check">Проверить</button>
+      <button type="button" class="btn ghost reset">Сброс</button>
+      <span class="msg"></span>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="task" data-task="8" data-answer="опоясывающая" data-display="опоясывающая (кольцевая, охватная)"
+       data-accept="опоясывающая|кольцевая|охватная|опоясывающая рифмовка|кольцевая рифмовка|охватная рифмовка"
+       data-any="опоясывающ|кольцев|охватн"
+       data-explain="Рифмовка опоясывающая (кольцевая, охватная): первая строка рифмуется с четвёртой, вторая — с третьей.">
+    <div class="task-head"><span class="task-label">Задание 8</span><span class="task-type">краткий ответ</span></div>
+    <p class="q">Укажите способ рифмовки, использованный поэтом в строфах стихотворения.</p>
+    <div class="answer-row">
+      <label class="anslabel">Ответ: <input class="ans" type="text" autocomplete="off" placeholder="например опоясывающая" maxlength="60"></label>
+      <button type="button" class="btn check">Проверить</button>
+      <button type="button" class="btn ghost reset">Сброс</button>
+      <span class="msg"></span>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="written" data-task="9">
+    <div class="stamp">Выполните задание письменно в тетради</div>
+    <div class="task-head"><span class="task-label">Задание 9</span><span class="task-type">развёрнутый ответ</span></div>
+    <p class="q">Выберите ОДНО из заданий: 9.1 или 9.2.</p>
+    <div class="options">
+      <div class="option"><b>9.1.</b> В чём заключается главный философский смысл стихотворения Ю.Д. Левитанского и какова позиция его лирического героя?</div>
+      <div class="option"><b>9.2.</b> Какую роль в стихотворении играют контрастные образы-символы («дьяволу — пророку», «шпагу — меч», «щит и латы — посох и заплаты»)?</div>
+    </div>
+  </div>
+
+  <div class="written" data-task="10">
+    <div class="stamp">Выполните задание письменно в тетради</div>
+    <div class="task-head"><span class="task-label">Задание 10</span><span class="task-type">сопоставление</span></div>
+    <p class="q">Назовите произведение отечественной или зарубежной поэзии (с указанием автора), в котором звучит тема нравственного выбора или личной ответственности человека за свою судьбу. В чём сходство или различие звучания этой темы в выбранном произведении и в стихотворении Ю.Д. Левитанского?</p>
+    <button type="button" class="btn ghost small toggle-hint" data-target="hint-10" aria-expanded="false">Показать подсказку: что и как сопоставить</button>
+    <div class="hint" id="hint-10" hidden>
+      <h4>Что и как сопоставить</h4>
+      <ol>
+        <li><b>А.Т. Твардовский «Я знаю, никакой моей вины...»</b> (тема личной совести и ответственности за свою жизнь, но у Твардовского — через трагическую память о войне, у Левитанского — как универсальный закон бытия).</li>
+        <li><b>Б.Л. Пастернак «Во всём мне хочется дойти...» или «Быть знаменитым некрасиво...»</b> (выбор пути служения истине без жалоб и претензий к миру).</li>
+        <li><b>Р. Киплинг «Заповедь»</b> (пер. М. Лозинского) (стоическое принятие последствий собственного выбора и умение не перекладывать вину на других).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="part3">
+  <div class="part-head">
+    <p class="kicker">Часть 3</p>
+    <h2>Большое сочинение</h2>
+    <p class="lead">Задание 11 — выберите ОДНУ тему.</p>
+  </div>
+
+  <div class="written" data-task="11">
+    <div class="stamp">Выполните задание письменно в тетради</div>
+    <div class="task-head"><span class="task-label">Задание 11</span><span class="task-type">большое сочинение</span></div>
+    <p class="q">Выберите ОДНУ тему и напишите сочинение.</p>
+    <div class="options">
+      <div class="option"><b>11.1.</b> Почему трагедия Катерины в пьесе А.Н. Островского «Гроза» оказывается неизбежной?</div>
+      <div class="option"><b>11.2.</b> Тема памяти и ответственности перед прошлым в лирике А.Т. Твардовского (на примере не менее трёх стихотворений).</div>
+      <div class="option"><b>11.3.</b> Как в романе Л.Н. Толстого «Война и мир» раскрывается мысль о величии и простоте истинного подвига?</div>
+      <div class="option"><b>11.4.</b> Образ дома и семейных ценностей в отечественной литературе второй половины XX — начала XXI века (на примере одного-двух произведений).</div>
+      <div class="option"><b>11.5.</b> Какие сцены романа И.А. Гончарова «Обломов» Вы бы посоветовали режиссёру театральной постановки для раскрытия характера главного героя и почему?</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<a class="totop" href="#top" aria-label="Наверх" title="Наверх">↑</a>
+
+<script>
+(function(){
+'use strict';
+
+var THEME_KEY = 'lit-ege-theme';
+var themeBtns = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+
+function setTheme(name){
+  if (name !== 'parchment' && name !== 'ishtar') name = 'parchment';
+  document.documentElement.setAttribute('data-theme', name);
+  themeBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.theme === name); });
+  try { localStorage.setItem(THEME_KEY, name); } catch(e){}
+}
+themeBtns.forEach(function(b){
+  b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+});
+var savedTheme = null;
+try { savedTheme = localStorage.getItem(THEME_KEY); } catch(e){}
+setTheme(savedTheme || 'parchment');
+
+var tasks = Array.prototype.slice.call(document.querySelectorAll('.task[data-task]'));
+
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[«»"'`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function normDigits(s){ return String(s).replace(/\D/g, ''); }
+function normDigitsSet(s){
+  var arr = [];
+  normDigits(s).split('').forEach(function(ch){
+    if (arr.indexOf(ch) < 0) arr.push(ch);
+  });
+  arr.sort();
+  return arr.join('');
+}
+function updateScore(){
+  var n = 0;
+  tasks.forEach(function(t){ if (t.dataset.state === 'ok') n++; });
+  var el = document.getElementById('score');
+  if (el) el.textContent = 'Боевой КИМ: ' + n + ' / ' + tasks.length;
+}
+function setFeedback(task, ok){
+  var fb = task.querySelector('.feedback');
+  if (!fb) return;
+  var display = task.dataset.display || task.dataset.answer || '';
+  fb.textContent = '';
+  var b = document.createElement('b');
+  b.textContent = ok ? 'Верно. ' : 'Правильный ответ: ';
+  fb.appendChild(b);
+  fb.appendChild(document.createTextNode(display));
+  var d = document.createElement('div');
+  d.className = 'feedback-explain';
+  d.textContent = task.dataset.explain || '';
+  fb.appendChild(d);
+}
+function checkTask(task){
+  var input = task.querySelector('.ans');
+  var msg = task.querySelector('.msg');
+  if (!input) return;
+  var raw = input.value.trim();
+  if (!raw){
+    msg.textContent = 'Впиши ответ — и нажми «Проверить».';
+    msg.className = 'msg bad';
+    return;
+  }
+  var mode = task.dataset.mode || 'text';
+  var ok = false;
+  if (mode === 'digits-order'){
+    ok = normDigits(raw) === normDigits(task.dataset.answer || '');
+  } else if (mode === 'digits'){
+    ok = normDigitsSet(raw) === normDigitsSet(task.dataset.answer || '');
+  } else {
+    var v = norm(raw);
+    var accepts = (task.dataset.accept || task.dataset.answer || '').split('|').map(norm);
+    ok = accepts.indexOf(v) >= 0;
+    if (!ok && task.dataset.any){
+      var anys = task.dataset.any.split('|').map(norm);
+      ok = anys.some(function(a){ return v.indexOf(a) >= 0; });
+    }
+  }
+  task.classList.remove('ok', 'bad');
+  task.classList.add(ok ? 'ok' : 'bad');
+  task.dataset.state = ok ? 'ok' : 'bad';
+  msg.textContent = ok ? 'Верно!' : 'Есть ошибка.';
+  msg.className = 'msg ' + (ok ? 'ok' : 'bad');
+  setFeedback(task, ok);
+  updateScore();
+}
+function resetTask(task){
+  var input = task.querySelector('.ans');
+  var msg = task.querySelector('.msg');
+  var fb = task.querySelector('.feedback');
+  if (input) input.value = '';
+  task.classList.remove('ok', 'bad');
+  delete task.dataset.state;
+  if (msg){ msg.textContent = ''; msg.className = 'msg'; }
+  if (fb) fb.textContent = '';
+  updateScore();
+}
+
+tasks.forEach(function(task){
+  var check = task.querySelector('.check');
+  var reset = task.querySelector('.reset');
+  var input = task.querySelector('.ans');
+  if (check) check.addEventListener('click', function(){ checkTask(task); });
+  if (reset) reset.addEventListener('click', function(){ resetTask(task); });
+  if (input){
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); checkTask(task); }
+    });
+  }
+});
+
+document.querySelectorAll('.toggle-hint').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var target = document.getElementById(btn.dataset.target);
+    if (!target) return;
+    var willOpen = target.hidden;
+    target.hidden = !willOpen;
+    btn.textContent = willOpen ? 'Скрыть подсказку' : 'Показать подсказку: что и как сопоставить';
+    btn.setAttribute('aria-expanded', String(willOpen));
+  });
+});
+
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+var parts = Array.prototype.slice.call(document.querySelectorAll('.part'));
+function updateSpy(){
+  var y = 120;
+  var cur = parts.length ? parts[0].id : '';
+  parts.forEach(function(p){
+    if (p.getBoundingClientRect().top <= y) cur = p.id;
+  });
+  if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2)) {
+    cur = parts[parts.length - 1].id;
+  }
+  tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.target === cur); });
+}
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.toggle('active', x === t); });
+  });
+});
+window.addEventListener('scroll', updateSpy, {passive:true});
+window.addEventListener('resize', updateSpy);
+
+updateScore();
+updateSpy();
+
+})();
+</script>
+</body>
+</html>
